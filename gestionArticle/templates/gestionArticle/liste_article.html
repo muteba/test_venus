@@ -1,0 +1,38 @@
+{% extends 'gestionArticle/base.html' %}
+{% block title %}Liste d'article{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Article</h2>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <a href="{% url 'gestionArticle:ajouter_article'%}">
+            Nouvelle article
+        </a>
+    </div>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Article</th>
+                        <th>Designation</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for article in article %}
+                        <tr>
+                            <td>{{ article.designation }}</td>
+                            <a href="{% url 'gestionArticle:detail' article.pk %}" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    detail
+                            </a>
+                            </td>
+                            <td><a href = "{% url 'gestionArticle:modifier' article.pk %}">Modifier</a></td>
+                            <td><a href = "{% url 'gestionArticle:supprimer' article.pk %}">SUpprimer</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+</div>
+{% endblock %}
